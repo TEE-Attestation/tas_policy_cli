@@ -16,7 +16,7 @@ use clap::Parser;
 #[derive(Parser)]
 #[command(
     name = "tas-policy",
-    version = "0.0.1-alpha",
+    version = env!("CARGO_PKG_VERSION"),
     about = "TAS Policy Management CLI"
 )]
 struct Cli {

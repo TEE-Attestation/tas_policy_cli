@@ -14,8 +14,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- `Cargo.lock` is tracked, so a tag builds with the same dependency versions
-  everywhere; dependency updates are now explicit `cargo update` changes.
+- `Cargo.lock` is tracked and CI builds with `cargo --locked`, so a tag builds
+  with the same dependency versions everywhere; dependency updates are now
+  explicit `cargo update` changes.
 
 ## [1.0.0] - 2026-12-01
 

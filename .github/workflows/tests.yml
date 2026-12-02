@@ -4,10 +4,18 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Check Cargo and changelog versions agree
+      run: bash scripts/check_versions.sh
+
   rust-checks:
     runs-on: ubuntu-latest
     steps:

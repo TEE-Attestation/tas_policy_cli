@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `RELEASING.md` (release checklist) and `scripts/check_versions.sh`, which CI
+  runs to keep the workspace version and this changelog in agreement.
+
 ## [1.0.0] - 2026-12-01
 
 First tagged release, made together with TAS 1.0.0. Everything below is what

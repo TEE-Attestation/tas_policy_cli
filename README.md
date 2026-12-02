@@ -596,7 +596,7 @@ set via the corresponding environment variable (see the "Env var" column).
 
 ## Contributing
 
-Contributing to the project is simple! Just send a pull request through GitHub. For detailed instructions on formatting your changes and following our contribution guidelines, take a look at the [CONTRIBUTING](./CONTRIBUTING.md)  file.
+Contributing to the project is simple! Just send a pull request through GitHub. For detailed instructions on formatting your changes and following our contribution guidelines, take a look at the [CONTRIBUTING](./CONTRIBUTING.md) file. Releases are cut by maintainers as described in [RELEASING.md](./RELEASING.md).
 
 ## Licence
 

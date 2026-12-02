@@ -51,4 +51,7 @@ The **name and email** in the `Signed-off-by` tag must match the **Author** fiel
 - **No Warnings**: Your changes must not introduce new warnings during the build process.
 
 ### Squash Commits
-If your pull request contains multiple commits (e.g., due to revisions during the review process), please squash your commits into one after receiving approval. This keeps the project history clean and easy to follow.
+If your pull request contains multiple commits (e.g., due to revisions during the review process), please squash your commits into one after receiving approval.
+
+### Changelog
+Add a line for user-visible changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md). Do not change version numbers in a feature or fix PR; that happens in a release PR (see [RELEASING.md](RELEASING.md)). This keeps the project history clean and easy to follow.

@@ -32,16 +32,16 @@ jobs:
       run: cargo clippy --workspace --all-targets -- -D warnings
 
     - name: Build debug
-      run: cargo build --workspace --all-features
+      run: cargo build --workspace --locked --all-features
 
     - name: Build release
-      run: cargo build --workspace --release --all-features
+      run: cargo build --workspace --release --locked --all-features
 
     - name: Run tests (debug)
-      run: cargo test --workspace --all-features
+      run: cargo test --workspace --locked --all-features
 
     - name: Run tests (release)
-      run: cargo test --workspace --release --all-features
+      run: cargo test --workspace --release --locked --all-features
 
     - name: Build docs
       run: cargo doc --workspace --no-deps --all-features

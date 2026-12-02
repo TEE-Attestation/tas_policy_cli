@@ -4,10 +4,9 @@
 # SPDX-License-Identifier: MIT
 #
 # Checks that every place this workspace states its version agrees: the
-# workspace Cargo.toml and the newest CHANGELOG.md entry (Cargo.lock is not
-# tracked in this repository). On a tag build (or with a tag argument) the tag
-# must match as well. Run it before opening a release PR; CI runs it on every
-# push.
+# workspace Cargo.toml, both crates' Cargo.lock entries and the newest
+# CHANGELOG.md entry. On a tag build (or with a tag argument) the tag must
+# match as well. Run it before opening a release PR; CI runs it on every push.
 #
 # Usage: scripts/check_versions.sh [vX.Y.Z]
 set -euo pipefail
@@ -19,8 +18,13 @@ fail() { echo "error: $*" >&2; status=1; }
 where=()
 value=()
 add() { where+=("$1"); value+=("${2:-<missing>}"); }
+lock_version() {
+    awk -v crate="$1" '$0 == "name = \"" crate "\"" { getline; sub(/^version = "/, ""); sub(/"$/, ""); print; exit }' Cargo.lock
+}
 
 add "Cargo.toml (workspace)"      "$(sed -n 's/^version = "\([^"]*\)".*/\1/p' Cargo.toml | head -1)"
+add "Cargo.lock tas-policy"       "$(lock_version tas-policy)"
+add "Cargo.lock tas_policy_lib"   "$(lock_version tas_policy_lib)"
 add "CHANGELOG.md (newest entry)" "$(sed -n 's/^## \[\([0-9][^]]*\)\].*/\1/p' CHANGELOG.md | head -1)"
 
 tag=${1:-}

@@ -9,7 +9,13 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - `RELEASING.md` (release checklist) and `scripts/check_versions.sh`, which CI
-  runs to keep the workspace version and this changelog in agreement.
+  runs to keep the workspace version, `Cargo.lock` and this changelog in
+  agreement.
+
+### Changed
+
+- `Cargo.lock` is tracked, so a tag builds with the same dependency versions
+  everywhere; dependency updates are now explicit `cargo update` changes.
 
 ## [1.0.0] - 2026-12-01
 

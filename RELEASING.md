@@ -22,8 +22,12 @@ was verified with in its `docs/COMPATIBILITY.md`.
 
 ## Release PR: `chore(release): X.Y.Z`
 
-1. `Cargo.toml` (`[workspace.package] version`; both crates inherit it and
-   `Cargo.lock` is not tracked).
+Dependency updates are deliberate: `Cargo.lock` is tracked, so refresh it with
+`cargo update` in its own PR (review the diff, run the tests) before the
+release PR rather than inside it.
+
+1. `Cargo.toml` (`[workspace.package] version`; both crates inherit it), then
+   `cargo check --workspace` so `Cargo.lock` follows; commit both.
 2. `CHANGELOG.md`: rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and add
    a new, empty `## [Unreleased]` above it.
 3. `bash scripts/check_versions.sh`, `cargo fmt --all -- --check`,
